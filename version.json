@@ -1,9 +1,9 @@
 {
   "app_name": "ASM Diosynth Patch Studio",
-  "version": "1.4.0",
-  "build": 6,
+  "version": "1.4.1",
+  "build": 7,
   "git_hash": "online",
-  "timestamp": "2026-12-14T23:33:08.506125+00:00",
+  "timestamp": "2026-12-14T23:44:24.131163+00:00",
   "features": [
     "Alle Akai-geluiden en akoestische samples verwijderd: 18 puur elektronische, warme 80s Roland Majeur-synthesizers in Bank F (#068–#085)",
     "Juno-106, Juno-60, Jupiter-8 (Pad & Synth-Brass), Jupiter-6, Jupiter-4, JX-3P, JX-8P, Super JX-10, MKS-80, MKS-70, Alpha Juno-2, D-50, JD-800, RS-505, VP-330, SH-101 & System-100M",

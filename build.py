@@ -316,6 +316,19 @@ def update_version(base_dir, ci_mode=False, sha="", build_num=""):
     return data
 
 
+def update_cache_bust(base_dir, build_num):
+    idx_path = os.path.join(base_dir, "index.html")
+    if not os.path.exists(idx_path):
+        return
+    import re
+    with open(idx_path, "r", encoding="utf-8") as f:
+        html = f.read()
+    html_new = re.sub(r'(\./(?:style\.css|data\.js|app\.js))\?v=\d+', rf'\1?v={build_num}', html)
+    if html_new != html:
+        with open(idx_path, "w", encoding="utf-8") as f:
+            f.write(html_new)
+
+
 def verify_assets(base_dir):
     required = ["index.html", "app.js", "style.css", "data.js", "version.json", "AGENTS.md"]
     missing = []
@@ -340,5 +353,6 @@ if __name__ == "__main__":
     base = os.path.dirname(os.path.abspath(__file__))
     generate_data_js(base)
     v = update_version(base, ci_mode=args.ci, sha=args.sha, build_num=args.build_num)
+    update_cache_bust(base, v["build"])
     print(f"✅ version.json bijgewerkt: v{v['version']} Build {v['build']} ({v['git_hash']})")
     verify_assets(base)
