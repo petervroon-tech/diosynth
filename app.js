@@ -4,8 +4,7 @@
 
   const GROUPS = [
     { id: "alles", label: `🎹 Alle Patches (${DATA.patches.length})` },
-    { id: "synth80", label: "🕹️ 80s Roland & Akai (16)" },
-    { id: "akkoord", label: "🎼 Piano & DAW Akkoorden (16)" },
+    { id: "synth80", label: "🕹️ Polyfone 80s & Synths (18)" },
     { id: "doedelzak", label: "🏴󠁧󠁢󠁳󠁣󠁴󠁿 Doedelzak (6)" },
     { id: "fluit", label: "🪈 Wereldfluiten (12)" },
     { id: "water", label: "🌊 Water & Natuur (10)" },
@@ -13,7 +12,7 @@
     { id: "floyd", label: "🎸 Floyd & Brecker (19)" },
   ];
 
-  const isChordGrp = (g) => g === "akkoord" || g === "synth80";
+  const isChordGrp = (g) => g === "synth80";
 
   let activeGroup = "alles";
   let query = "";
