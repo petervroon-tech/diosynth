@@ -1,13 +1,13 @@
 {
   "app_name": "ASM Diosynth Patch Studio",
-  "version": "1.0.0",
-  "build": 1,
+  "version": "1.1.0",
+  "build": 2,
   "git_hash": "online",
-  "timestamp": "2026-12-14T22:33:44.783848+00:00",
+  "timestamp": "2026-12-14T22:45:35.343563+00:00",
   "features": [
-    "6 nieuwe Doedelzak Drones (Highland, Uilleann, Open Fifth, Smallpipes, Medieval, Cathedral) op slot #050–#055",
-    "12 nieuwe Wereldfluit Drones (Shakuhachi, Bansuri, Panfluit, Native Cedar, Sufi Ney, Xiao, Dizi, Irish Whistle, Fujara, Xun/Ocarina, Blokfluit Consort, Contrabasfluit) op slot #056–#067",
-    "Directe Communicatie-Studio voor Antigravity & GitHub Issues plus directe .diobank downloads",
-    "Automatische parameter-extractie uit alle .diobank bestanden via build.py"
+    "16 nieuwe Polyfone Piano- & DAW-Akkoord presets (0% mondstuk-valsheid, echte pianohamer-aanslag, Maj/Min Splits, Universele Sus2/Open 1-5-8 & Studio 7th/9th akkoorden) op slot #068–#083",
+    "6 Doedelzak Drones (Highland, Uilleann, Open Fifth, Smallpipes, Medieval, Cathedral) op slot #050–#055",
+    "12 Wereldfluit Drones van allerhande origine op slot #056–#067",
+    "Directe .diobank downloads voor ASM Diosynth Manager + GitHub Issues Communicatie-Studio"
   ]
 }

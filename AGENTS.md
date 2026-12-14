@@ -20,7 +20,8 @@ Wanneer Peter Vroon spreekt over **"Diosynth"**, **"dyosynth"**, **"patches"**, 
 - **Slot 39–48 (`#040–#049`):** 10 Waterval & Water Drones -> ook los in `Waterval_En_Water_Drones_10.diobank`
 - **Slot 49–54 (`#050–#055`):** 6 Doedelzak Drones (Highland, Uilleann, Open Fifth, Smallpipes, Medieval, Cathedral) -> ook los in `Doedelzak_Drones_6.diobank`
 - **Slot 55–66 (`#056–#067`):** 12 Wereldfluit Drones (Shakuhachi, Bansuri, Andes Pan, Native Cedar, Sufi Ney, Xiao, Dizi, Irish Whistle, Fujara, Xun/Ocarina, Recorder Consort, Contrabass Flute) -> ook los in `Wereldfluit_Drones_12.diobank`
-- **Slot 67–127 (`#068–#128`):** Vrije `Init` slots voor nieuwe aanvragen!
+- **Slot 67–82 (`#068–#083`):** 16 Polyfone Piano- & DAW-Akkoord Presets (0% mondstuk-valsheid `biteFunc="Off"`, `glide="Off"`, `osc3="0"`, hamer-envelope: 6 Maj/Min Splits op `57/58`, 5 Universele Open Akkoorden `Sus2/1-5-8/Sus4/Add9/Quartal`, 5 Studio Akkoorden met `Joystick <-` Terts-Mute) -> ook los in `Polyfone_Piano_En_DAW_Akkoorden_16.diobank`
+- **Slot 83–127 (`#084–#128`):** Vrije `Init` slots voor nieuwe aanvragen!
 
 ### Technische `.diobank` Specificaties (Verplicht bij Patch-generatie)
 1. **Bestandsformaat:** Gzip-gecomprimeerde UTF-8 JSON voor User-banken (`Factory A/B/C` zijn ongecomprimeerde JSON). Altijd exact **128 entries** (`slot` `0..127`) in `preset_index`, waarbij elke `hash` overeenkomt met `md5(json.dumps(patch_obj, sort_keys=True, separators=(",", ":")))` in `patches`.

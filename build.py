@@ -68,6 +68,7 @@ SAMPLE_LABELS = {
     ("Strings", "3"): "Cello",
     ("Strings", "6"): "String Ensemble",
     ("Strings", "7"): "Lush Strings Section",
+    ("Strings", "9"): "Pizzicato / Acoustic String Strike",
     ("Strings", "10"): "Choir Oohs",
     ("Strings", "11"): "Choir Aahs",
 }
@@ -91,6 +92,22 @@ PATCH_DESCRIPTIONS = {
     "Clay Xun Ocarin": ("fluit", "Oud-China / Amerika", "Oeroude holle aardewerk-vatdrone (lage Ocarina + Sine) met aardse Xun kleifluit en zachte wind-aanzet."),
     "Recorder CnsDrn": ("fluit", "Europa (Renaissance)", "Meerstemmig houten basblokfluit-consort met kwint-drone in kapelgalm en zoete tenorblokfluit solo."),
     "ContraBass FlDr": ("fluit", "Orkestraal", "Sub-diepe orkestrale contrabasfluit luchtkolom-drone met fluwelen donkere altfluit (met vibrato) erboven."),
+    "Piano MajMin C": ("akkoord", "Maj/Min Split Piano", "Studio Vleugel-akkoord met strakke hameraanslag: standaard grepen (≥ Bb3) = zuiver Majeur akkoord, -1 Octaaf duimknop (≤ A3) = zuiver Mineur akkoord op dezelfde pianohoogte!"),
+    "Rhodes MajMin C": ("akkoord", "Maj/Min Split EP", "Warme Fender Rhodes Electric Piano met tine-glans: standaard grepen = Majeur drieklank, -1 Octaaf knop = Mineur drieklank op hetzelfde middenregister."),
+    "PnoStr MajMin C": ("akkoord", "Maj/Min Piano+Str", "DAW Piano + Symfonische Strijkers (zoals Logic/MainStage): standaard grepen = Majeur, -1 Octaaf knop = Mineur op dezelfde toonhoogte."),
+    "DAWPad MajMin C": ("akkoord", "Maj/Min Studio Pad", "Strak gestemde DAW Studio Poly-Keys met stereo Ensemble: standaard grepen = Majeur, -1 Octaaf knop = Mineur op dezelfde hoogte."),
+    "Jazz ii-V7 Pno": ("akkoord", "Maj7 / Min7 Split", "Jazz & Soul 7th Klavier: standaard grepen = warm Majeur 7 akkoord, -1 Octaaf duimknop = zijdezacht Mineur 7 akkoord op hetzelfde register."),
+    "ChoirPno MajMin": ("akkoord", "Maj/Min Piano+Koor", "Aanslaggevoelige Studio Piano gelaagd met Choir Oohs in 5,0s zaalgalm: standaard = Majeur, -1 Octaaf = Mineur."),
+    "Grand Sus2 Chrd": ("akkoord", "Universeel Add9/Sus2", "Tweehandige Concert-Piano Sus2/Add9 (-12, 0, +2, +7): zonder botsende terts, waardoor vrijwel élke noot in je toonladder klinkt als een zuiver piano-akkoord!"),
+    "Piano Open 1-5": ("akkoord", "Universeel Open 1-5-8", "Tweehandig Open Vleugel-akkoord (-12, 0, +7, +12): past 100% zuiver op zowel majeur- als mineurakkoorden zonder ooit vals te klinken."),
+    "Rhodes Sus4 Chd": ("akkoord", "Universeel Sus4 EP", "Neo-Soul / Pop Fender Rhodes open Sus4-akkoord (-12, 0, +5, +7) met zachte bell-aanslag en stereo chorus."),
+    "DAW Cinema Add9": ("akkoord", "Universeel Cinema", "Filmische DAW Piano + Symfonische Strings in open Add9-ligging (-12, 0, +7, +14) met brede concertgalm."),
+    "Jazz Quartal EP": ("akkoord", "Universeel Kwarten", "Modale Jazz Electric Piano in reine kwarten (-12, 0, +5, +10, McCoy/Herbie-stijl): klinkt open en harmonisch over de hele ladder."),
+    "Grand Major Chd": ("akkoord", "Tweehandig Majeur", "Volle concertvleugel Majeur-drieklank met linkerhand bas (-12, 0, +4, +7). Tip: duw Joystick <- naar links om de terts direct te dempen!"),
+    "Grand Minor Chd": ("akkoord", "Tweehandig Mineur", "Volle concertvleugel Mineur-drieklank met linkerhand bas (-12, 0, +3, +7). Tip: duw Joystick <- naar links om de terts direct te dempen!"),
+    "Rhodes Maj7 Chd": ("akkoord", "Studio Rhodes Maj7", "Dromerig vierstemmig DAW Fender Rhodes Maj7-akkoord (0, +4, +7, +11) met Joystick <- terts-mute."),
+    "Soul Min9 Keys": ("akkoord", "Neo-Soul Min9", "Zijdezacht 5-stemmig R&B / Neo-Soul Min9-akkoord (-12, 0, +3, +7, +14) met subtiele koorlaag en Joystick <- terts-mute."),
+    "80s DAW PolyChd": ("akkoord", "80s Studio Poly", "Strakke Juno / DX7-stijl DAW Poly-Synth akkoord-keys (-12, 0, +4, +7) met stereo Ensemble en Joystick <- terts-mute."),
 }
 
 
@@ -187,8 +204,15 @@ def generate_data_js(base_dir):
         p1_mods = {m["name"]: m["parameters"] for m in p["patch"]["part1"]}
         p2_mods = {m["name"]: m["parameters"] for m in p["patch"]["part2"]}
 
-        is_split = (sys_p.get("part2TopNote") == "59" and sys_p.get("part1LowNote") == "60")
+        is_drone_split = (sys_p.get("part2TopNote") == "59" and sys_p.get("part1LowNote") == "60")
+        is_majmin_split = (sys_p.get("part1TopNote") == "57" and sys_p.get("part2LowNote") == "58")
         grp, origin, desc = classify_slot(slot, name)
+        if is_drone_split:
+            split_txt = "Drone: C-1 t/m B3 · Solo: C4 t/m G9"
+        elif is_majmin_split:
+            split_txt = "Standaard (≥ Bb3): Majeur · -1 Octaaf (≤ A3): Mineur (zelfde hoogte!)"
+        else:
+            split_txt = "Volledig bereik (0..127): Tweehandig Stereo Akkoord (P1 Links + P2 Rechts)"
 
         patches_out.append({
             "slot": slot,
@@ -198,8 +222,8 @@ def generate_data_js(base_dir):
             "group": grp,
             "origin": origin,
             "desc": desc,
-            "isSplit": is_split,
-            "splitText": "Drone: C-1 t/m B3 · Solo: C4 t/m G9" if is_split else f"P1: {sys_p.get('part1LowNote')}..{sys_p.get('part1TopNote')} · P2: {sys_p.get('part2LowNote')}..{sys_p.get('part2TopNote')}",
+            "isSplit": is_drone_split or is_majmin_split,
+            "splitText": split_txt,
             "glide": glob_p.get("glideTime", "0"),
             "mfx1": mfx1_name.capitalize(),
             "reverbSec": f"{int(rev_ms)/1000:.1f}s" if rev_ms.isdigit() else rev_ms,
@@ -212,7 +236,8 @@ def generate_data_js(base_dir):
         })
 
     pack_meta = [
-        ("Bank F - Floyd.diobank", "Complete Verzamelbank (Bank F)", "Alle 67 patches bij elkaar: Floyd/Brecker, 20 Dik & Warm, 10 Waterval, 6 Doedelzak & 12 Wereldfluiten (+ 61 vrije Init-slots).", "alles"),
+        ("Bank F - Floyd.diobank", "Complete Verzamelbank (Bank F)", "Alle 83 patches bij elkaar: 16 Piano/DAW Akkoorden, 6 Doedelzak, 12 Wereldfluiten, 10 Waterval, 20 Dik & Warm en Floyd/Brecker (+ 45 vrije Init-slots).", "alles"),
+        ("Polyfone_Piano_En_DAW_Akkoorden_16.diobank", "16 Polyfone Piano & DAW Akkoorden", "100% zuiver gestemde één-vinger akkoorden (0% mondstuk-valsheid, met hamer-aanslag): 6 Maj/Min Splits, 5 Universele Open Akkoorden & 5 Volle Studio-Akkoorden.", "akkoord"),
         ("Doedelzak_Drones_6.diobank", "6 Doedelzak Drones", "Highland, Uilleann, Open-Kwint, Smallpipes, Middeleeuwse Schalmei & Cathedral Pipes.", "doedelzak"),
         ("Wereldfluit_Drones_12.diobank", "12 Wereldfluit Drones", "Shakuhachi, Bansuri, Andes Panfluit, Native Cedar, Soefi Ney, Xiao, Dizi, Irish Whistle, Fujara, Xun/Ocarina, Blokfluit & Contrabasfluit.", "fluit"),
         ("Waterval_En_Water_Drones_10.diobank", "10 Waterval & Water Drones", "Waterval, Rustig Beekje, Oceaangolf, Regenwoud, B3 Waterval, Bergbeek, Spa Water, Misty Falls, Nachtregen & Zen River.", "water"),
