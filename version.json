@@ -1,12 +1,12 @@
 {
   "app_name": "ASM Diosynth Patch Studio",
-  "version": "1.2.1",
-  "build": 4,
+  "version": "1.3.0",
+  "build": 5,
   "git_hash": "online",
-  "timestamp": "2026-12-14T23:12:17.740229+00:00",
+  "timestamp": "2026-12-14T23:25:07.062493+00:00",
   "features": [
-    "Alle pianopresets verwijderd: uitsluitend 18 pure polyfone 80s Roland, Akai & Studio Synth-Akkoorden behouden in Bank F (#068–#085)",
-    "Roland Juno-60/106 PWM, Jupiter-8 Brass, D-50 LA, JX-8P Soundtrack, MKS-80 & Akai AX60/AX73/AX80/VX90/S900/S1000 — 100% zuiver gestemd",
+    "18 Pure, Warme Majeur 80s Roland & Akai Poly-Synths in Bank F (#068–#085) — over het hele bereik alleen zuiver Majeur (0, +4, +7), geen splits en geen experimenten",
+    "Roland Juno-60/106, Jupiter-8, JX-8P, Super JX-10, D-50, MKS-80, VP-330 & Akai AX60/AX73/AX80/VX90/S900/S1000 met dubbele BBD Stereo Chorus",
     "6 Doedelzak Drones (#050–#055) & 12 Wereldfluit Drones (#056–#067) in Bank F",
     "Directe .diobank downloads voor ASM Diosynth Manager + GitHub Issues Communicatie-Studio"
   ]

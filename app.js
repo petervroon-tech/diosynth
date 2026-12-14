@@ -4,7 +4,7 @@
 
   const GROUPS = [
     { id: "alles", label: `🎹 Alle Patches (${DATA.patches.length})` },
-    { id: "synth80", label: "🕹️ Polyfone 80s & Synths (18)" },
+    { id: "synth80", label: "🕹️ 80s Majeur Synths (18)" },
     { id: "doedelzak", label: "🏴󠁧󠁢󠁳󠁣󠁴󠁿 Doedelzak (6)" },
     { id: "fluit", label: "🪈 Wereldfluiten (12)" },
     { id: "water", label: "🌊 Water & Natuur (10)" },
