@@ -1,13 +1,13 @@
 {
   "app_name": "ASM Diosynth Patch Studio",
-  "version": "1.1.0",
-  "build": 2,
+  "version": "1.2.0",
+  "build": 3,
   "git_hash": "online",
-  "timestamp": "2026-12-14T22:45:35.343563+00:00",
+  "timestamp": "2026-12-14T23:01:26.271193+00:00",
   "features": [
-    "16 nieuwe Polyfone Piano- & DAW-Akkoord presets (0% mondstuk-valsheid, echte pianohamer-aanslag, Maj/Min Splits, Universele Sus2/Open 1-5-8 & Studio 7th/9th akkoorden) op slot #068–#083",
-    "6 Doedelzak Drones (Highland, Uilleann, Open Fifth, Smallpipes, Medieval, Cathedral) op slot #050–#055",
-    "12 Wereldfluit Drones van allerhande origine op slot #056–#067",
+    "16 nieuwe Jaren-'80 Roland & Akai Poly-Synth Akkoorden (Juno-60/106 PWM, Jupiter-8 Brass, D-50 Fantasia, JX-8P Soundtrack, MKS-80 & Akai AX60/AX73/AX80/VX90/S900/S1000) op Bank F slot #084–#099",
+    "16 Polyfone Piano- & DAW-Akkoord presets (0% mondstuk-valsheid, echte pianohamer-aanslag, Maj/Min Splits, Universele Sus2/Open 1-5-8 & Studio 7th/9th akkoorden) op Bank F slot #068–#083",
+    "6 Doedelzak Drones (#050–#055) & 12 Wereldfluit Drones (#056–#067) in Bank F",
     "Directe .diobank downloads voor ASM Diosynth Manager + GitHub Issues Communicatie-Studio"
   ]
 }

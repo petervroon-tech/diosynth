@@ -4,6 +4,7 @@
 
   const GROUPS = [
     { id: "alles", label: `🎹 Alle Patches (${DATA.patches.length})` },
+    { id: "synth80", label: "🕹️ 80s Roland & Akai (16)" },
     { id: "akkoord", label: "🎼 Piano & DAW Akkoorden (16)" },
     { id: "doedelzak", label: "🏴󠁧󠁢󠁳󠁣󠁴󠁿 Doedelzak (6)" },
     { id: "fluit", label: "🪈 Wereldfluiten (12)" },
@@ -11,6 +12,8 @@
     { id: "warm", label: "🔥 Dik & Warm (20)" },
     { id: "floyd", label: "🎸 Floyd & Brecker (19)" },
   ];
+
+  const isChordGrp = (g) => g === "akkoord" || g === "synth80";
 
   let activeGroup = "alles";
   let query = "";
@@ -106,8 +109,8 @@
         <div class="oled-name">${esc(p.name)}</div>
         <p class="patch-desc">${esc(p.desc)}</p>
         <div class="patch-layers">
-          <div class="layer-row"><span class="layer-lbl">${p.group === "akkoord" ? (p.isSplit ? "Mineur (-1 Oct):" : "Part 1 (Bas/Grond):") : "Drone ≤ B3:"}</span><span class="layer-val">${esc(p.group === "akkoord" ? p.p1Osc : p.p2Sample)}</span></div>
-          <div class="layer-row"><span class="layer-lbl">${p.group === "akkoord" ? (p.isSplit ? "Majeur (Normaal):" : "Part 2 (Akkoord):") : "Solo ≥ C4:"}</span><span class="layer-val">${esc(p.group === "akkoord" ? p.p2Osc : p.p1Sample)}</span></div>
+          <div class="layer-row"><span class="layer-lbl">${isChordGrp(p.group) ? (p.isSplit ? "Mineur (-1 Oct):" : "Part 1 (Bas/Grond):") : "Drone ≤ B3:"}</span><span class="layer-val">${esc(isChordGrp(p.group) ? p.p1Osc : p.p2Sample)}</span></div>
+          <div class="layer-row"><span class="layer-lbl">${isChordGrp(p.group) ? (p.isSplit ? "Majeur (Normaal):" : "Part 2 (Akkoord):") : "Solo ≥ C4:"}</span><span class="layer-val">${esc(isChordGrp(p.group) ? p.p2Osc : p.p1Sample)}</span></div>
         </div>
       </article>`
       )
@@ -142,19 +145,19 @@
       </div>
       <div class="info-tiles">
         <div class="info-tile gold">
-          <div class="info-tile-lbl">${p.group === "akkoord" ? (p.isSplit ? "Part 1 · Mineur Akkoord (-1 Octaaf / ≤ A3)" : "Part 1 · Linkerhand (Bas &amp; Grondtoon)") : "Part 2 · Drone (B3 en lager)"}</div>
+          <div class="info-tile-lbl">${isChordGrp(p.group) ? (p.isSplit ? "Part 1 · Mineur Akkoord (-1 Octaaf / ≤ A3)" : "Part 1 · Linkerhand (Bas &amp; Grondtoon)") : "Part 2 · Drone (B3 en lager)"}</div>
           <div class="info-tile-val">
-            <strong>Sample:</strong> ${esc(p.group === "akkoord" ? p.p1Sample : p.p2Sample)}<br/>
-            <strong>Oscs:</strong> ${esc(p.group === "akkoord" ? p.p1Osc : p.p2Osc)}<br/>
-            <strong>Filter:</strong> ${esc(p.group === "akkoord" ? p.p1Filter : p.p2Filter)}
+            <strong>Sample:</strong> ${esc(isChordGrp(p.group) ? p.p1Sample : p.p2Sample)}<br/>
+            <strong>Oscs:</strong> ${esc(isChordGrp(p.group) ? p.p1Osc : p.p2Osc)}<br/>
+            <strong>Filter:</strong> ${esc(isChordGrp(p.group) ? p.p1Filter : p.p2Filter)}
           </div>
         </div>
         <div class="info-tile teal">
-          <div class="info-tile-lbl">${p.group === "akkoord" ? (p.isSplit ? "Part 2 · Majeur Akkoord (Standaard / ≥ Bb3)" : "Part 2 · Rechterhand (Akkoordligging)") : "Part 1 · Solo (C4 en hoger)"}</div>
+          <div class="info-tile-lbl">${isChordGrp(p.group) ? (p.isSplit ? "Part 2 · Majeur Akkoord (Standaard / ≥ Bb3)" : "Part 2 · Rechterhand (Akkoordligging)") : "Part 1 · Solo (C4 en hoger)"}</div>
           <div class="info-tile-val">
-            <strong>Sample:</strong> ${esc(p.group === "akkoord" ? p.p2Sample : p.p1Sample)}<br/>
-            <strong>Oscs:</strong> ${esc(p.group === "akkoord" ? p.p2Osc : p.p1Osc)}<br/>
-            <strong>Filter:</strong> ${esc(p.group === "akkoord" ? p.p2Filter : p.p1Filter)}
+            <strong>Sample:</strong> ${esc(isChordGrp(p.group) ? p.p2Sample : p.p1Sample)}<br/>
+            <strong>Oscs:</strong> ${esc(isChordGrp(p.group) ? p.p2Osc : p.p1Osc)}<br/>
+            <strong>Filter:</strong> ${esc(isChordGrp(p.group) ? p.p2Filter : p.p1Filter)}
           </div>
         </div>
       </div>

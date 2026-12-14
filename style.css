@@ -333,6 +333,8 @@ h1 { font-size: 1.02rem; font-weight: 800; white-space: nowrap; }
 }
 .patch-card:hover { transform: translateY(-2px); border-color: rgba(56, 189, 248, 0.7); }
 .patch-card:active { transform: scale(0.97); }
+.patch-card[data-grp="synth80"] { border-color: rgba(236, 72, 153, 0.55); }
+.patch-card[data-grp="akkoord"] { border-color: rgba(167, 139, 250, 0.48); }
 .patch-card[data-grp="doedelzak"] { border-color: rgba(251, 191, 36, 0.45); }
 .patch-card[data-grp="fluit"] { border-color: rgba(16, 185, 129, 0.45); }
 .patch-card[data-grp="water"] { border-color: rgba(56, 189, 248, 0.5); }

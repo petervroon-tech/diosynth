@@ -18,7 +18,8 @@ Online patch-bibliotheek, `.diobank`-archief en communicatie-hub voor de **ASM D
 
 | Bestand | Inhoud | Slots |
 | :--- | :--- | :--- |
-| **`Bank F - Floyd.diobank`** | Complete verzamelbank (83 actieve patches + 45 vrije `Init`-slots) | `#001–#083` |
+| **`Bank F - Floyd.diobank`** | Complete verzamelbank (99 actieve patches + 29 vrije `Init`-slots) | `#001–#099` |
+| **`80s_Roland_En_Akai_Poly_Synths_16.diobank`** | 16 Jaren-'80 Roland & Akai Poly-Synth Akkoorden (Juno-60/106, Jupiter-8, D-50, JX-8P, MKS-80 & Akai AX60/AX73/AX80/VX90/S900/S1000) | `#001–#016` |
 | **`Polyfone_Piano_En_DAW_Akkoorden_16.diobank`** | 16 Zuivere Piano- & DAW-Akkoord Presets (6 Maj/Min Splits, 5 Universele Open Akkoorden, 5 Studio 3rd/7th/9th Akkoorden) | `#001–#016` |
 | **`Floyd & Brecker.diobank`** | Pink Floyd & Michael Brecker Leads, Pads, Sax & 5 A1 Dream Drones | `#001–#019` |
 | **`Drones_20_Dik_En_Warm.diobank`** | 20 Dikke & Warme Drones (Hammond B3, Strings, Moog, Oberheim, Choir, Brass) | `#001–#020` |

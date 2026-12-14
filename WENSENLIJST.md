@@ -10,6 +10,7 @@ Zeg daarna in Antigravity simpelweg: **"Voer mijn wensenlijst uit"**.
 - [x] 6 Doedelzak Drones (`Slot 49–54` / `#050–#055`)
 - [x] 12 Wereldfluit Drones van allerhande origine (`Slot 55–66` / `#056–#067`)
 - [x] 16 Polyfone Piano- & DAW-Akkoord Presets zonder valsheid (`Slot 67–82` / `#068–#083`)
+- [x] 16 Jaren-'80 Roland & Akai Poly-Synth Akkoorden in Bank F (`Slot 83–98` / `#084–#099`)
 
-## Nieuwe Ideeën / Aanpassingen (Vrije slots beschikbaar vanaf `#084` / Slot 83)
+## Nieuwe Ideeën / Aanpassingen (Vrije slots beschikbaar vanaf `#100` / Slot 99)
 - [ ] ...

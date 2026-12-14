@@ -108,6 +108,22 @@ PATCH_DESCRIPTIONS = {
     "Rhodes Maj7 Chd": ("akkoord", "Studio Rhodes Maj7", "Dromerig vierstemmig DAW Fender Rhodes Maj7-akkoord (0, +4, +7, +11) met Joystick <- terts-mute."),
     "Soul Min9 Keys": ("akkoord", "Neo-Soul Min9", "Zijdezacht 5-stemmig R&B / Neo-Soul Min9-akkoord (-12, 0, +3, +7, +14) met subtiele koorlaag en Joystick <- terts-mute."),
     "80s DAW PolyChd": ("akkoord", "80s Studio Poly", "Strakke Juno / DX7-stijl DAW Poly-Synth akkoord-keys (-12, 0, +4, +7) met stereo Ensemble en Joystick <- terts-mute."),
+    "Juno106 MajMin": ("synth80", "Roland Juno-106", "Authentieke Roland Juno-106 PWM DCO + dubbele BBD Stereo Chorus: standaard grepen (≥ Bb3) = Majeur akkoord, -1 Octaaf knop (≤ A3) = Mineur akkoord op dezelfde hoogte!"),
+    "Jupiter8 BrsMM": ("synth80", "Roland Jupiter-8", "Klassieke 1981 Roland Jupiter-8 analoge Poly-Brass met pittige filter-envelope: standaard = Majeur brass-akkoord, -1 Octaaf = Mineur brass-akkoord."),
+    "RolandD50 MajMn": ("synth80", "Roland D-50 (1987)", "Roland D-50 Linear Arithmetic (Fantasia / Staccato Heaven): luchtige PCM-attack + kristallen LA-klokjes & warme synth-body (Maj/Min split)."),
+    "AkaiAX80 MajMin": ("synth80", "Akai AX80 (1984)", "Vette 1984 Akai AX80 analoge polysynth met CEM3372 24dB/oct filter-bite en sub-square golfvormen: standaard = Majeur, -1 Octaaf = Mineur."),
+    "AkaiAX60 StrMM": ("synth80", "Akai AX60 + S900", "De beroemde Akai AX60 VCO + S900 12-bit Sampler-koppeling: rijke sampler-strings door een warme analoge Steiner-filter & dubbele stereo chorus (Maj/Min split)."),
+    "JX8P Soundtrack": ("synth80", "Roland JX-8P", "De legendarische Roland JX-8P / Super JX-10 'Soundtrack' pad: langzaam opbloeiende vijfde/septiem synth-sweep (standaard = Maj7, -1 Octaaf = Min7)."),
+    "JP8 Fifth Power": ("synth80", "Roland Jupiter-8", "Universeel 'nooit-vals' Jupiter-8 4-oscillator Open-Kwint akkoord (-12, 0, +7, +12): klinkt groots en 100% harmonisch op zowel majeur als mineur!"),
+    "Juno60 PWM Sus2": ("synth80", "Roland Juno-60", "Zwevende 1982 Roland Juno-60 Pulse-Width Modulation in open Sus2/Add9-ligging (-12, 0, +2, +7, stijl Tears for Fears / A-ha / The Police): nooit vals!"),
+    "AkaiVX90 4thChd": ("synth80", "Akai EWI + VX90", "De iconische eind-jaren-'80 Akai EWI + Akai VX90/VX600 analoge rack-polysynth gestemd in open parallelle kwarten (-12, 0, +5, +10)."),
+    "D50 Digital Sus": ("synth80", "Roland D-50 LA", "Brede Roland D-50 LA-synthese in een open 80s Sus4-akkoord (-12, 0, +5, +7) met buis/bel-transient, stereo ping-pong delay en 5,6s Lexicon-galm."),
+    "AkaiS1000 Add9": ("synth80", "Akai S1000 (1988)", "Eind-jaren-'80 Akai S1000 16-bit Studio Sampler Stack: Choir Oohs + Lush Strings gekoppeld aan glanzende digitale Add9-boventonen (-12, 0, +7, +14)."),
+    "Jump Poly Brass": ("synth80", "1984 Stadion Brass", "Knallende 1984 Roland Jupiter / Oberheim OB-Xa stadion poly-brass (-12, 0, +4, +7). Tip: duw Joystick <- naar links om de terts direct te dempen!"),
+    "80s Synthwave m": ("synth80", "80s Neon Mineur-9", "Warme Miami Vice / Vangelis analoge 80s Mineur-9 synth (-12, 0, +3, +7, +14) met PWM-puls, zachte stereo phaser + chorus en Joystick <- terts-mute."),
+    "AkaiS900 OrchHt": ("synth80", "Akai S900 Sampler", "Hét ultieme 80s sampler-geluid: punchy 12-bit Akai S900 / Fairlight Orchestra & Brass Hit akkoord (-12, 0, +3, +7) met Joystick <- terts-mute."),
+    "MKS80 SuperJx7": ("synth80", "Roland MKS-80", "Zijdezachte, breed gepande Roland MKS-80 'Super Jupiter' 5-stemmige Maj7 analoge studio-pad (-12, 0, +4, +7, +11) met Joystick <- terts-mute."),
+    "AkaiAX73 Analog": ("synth80", "Akai AX73 (1986)", "Dikke Akai AX73 6-VCO analoge polysynth (-12, 0, +4, +7) met dynamische adem-wavescanning, Steiner-filter en Joystick <- terts-mute."),
 }
 
 
@@ -154,6 +170,9 @@ def fmt_oscs(mods):
         lvl = int(m.get("level", "0"))
         if lvl > 0:
             w = m.get("wav1", "Saw")
+            w2 = m.get("wav2", "Off")
+            if w2 and w2 != "Off":
+                w = f"{w}→{w2}"
             semi = int(m.get("semitone", "0"))
             semi_txt = f" ({semi:+d}st)" if semi != 0 else ""
             parts.append(f"{w}{semi_txt} [{lvl}]")
@@ -236,7 +255,8 @@ def generate_data_js(base_dir):
         })
 
     pack_meta = [
-        ("Bank F - Floyd.diobank", "Complete Verzamelbank (Bank F)", "Alle 83 patches bij elkaar: 16 Piano/DAW Akkoorden, 6 Doedelzak, 12 Wereldfluiten, 10 Waterval, 20 Dik & Warm en Floyd/Brecker (+ 45 vrije Init-slots).", "alles"),
+        ("Bank F - Floyd.diobank", "Complete Verzamelbank (Bank F)", "Alle 99 patches bij elkaar in Bank F: 16 80s Roland & Akai Synths, 16 Piano/DAW Akkoorden, 6 Doedelzak, 12 Wereldfluiten, 10 Waterval, 20 Dik & Warm en Floyd/Brecker (+ 29 vrije Init-slots).", "alles"),
+        ("80s_Roland_En_Akai_Poly_Synths_16.diobank", "16 Jaren-'80 Roland & Akai Poly-Synths", "Iconische 80s akkoord-synths (Juno-60/106 PWM, Jupiter-8 Brass, D-50 Fantasia, JX-8P Soundtrack, MKS-80 & Akai AX60/AX73/AX80/VX90/S900/S1000) — 100% zuiver gestemd!", "synth80"),
         ("Polyfone_Piano_En_DAW_Akkoorden_16.diobank", "16 Polyfone Piano & DAW Akkoorden", "100% zuiver gestemde één-vinger akkoorden (0% mondstuk-valsheid, met hamer-aanslag): 6 Maj/Min Splits, 5 Universele Open Akkoorden & 5 Volle Studio-Akkoorden.", "akkoord"),
         ("Doedelzak_Drones_6.diobank", "6 Doedelzak Drones", "Highland, Uilleann, Open-Kwint, Smallpipes, Middeleeuwse Schalmei & Cathedral Pipes.", "doedelzak"),
         ("Wereldfluit_Drones_12.diobank", "12 Wereldfluit Drones", "Shakuhachi, Bansuri, Andes Panfluit, Native Cedar, Soefi Ney, Xiao, Dizi, Irish Whistle, Fujara, Xun/Ocarina, Blokfluit & Contrabasfluit.", "fluit"),
