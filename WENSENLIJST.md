@@ -9,7 +9,7 @@ Zeg daarna in Antigravity simpelweg: **"Voer mijn wensenlijst uit"**.
 - [x] 10 Waterval & Water Drones (`Slot 39–48` / `#040–#049`)
 - [x] 6 Doedelzak Drones (`Slot 49–54` / `#050–#055`)
 - [x] 12 Wereldfluit Drones van allerhande origine (`Slot 55–66` / `#056–#067`)
-- [x] 18 Pure, Warme Majeur Jaren-'80 Roland, Akai & Studio Poly-Synths in Bank F (`Slot 67–84` / `#068–#085`)
+- [x] 18 Puur Elektronische Jaren-'80 Roland Majeur Poly-Synths in Bank F (`Slot 67–84` / `#068–#085`)
 
 ## Nieuwe Ideeën / Aanpassingen (Vrije slots beschikbaar vanaf `#086` / Slot 85)
 - [ ] ...

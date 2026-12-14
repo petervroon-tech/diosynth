@@ -8,6 +8,7 @@ USER_DIR = os.path.expanduser("~/Documents/ASM/Diosynth/Patch/User")
 OBSOLETE_BANKS = (
     "Polyfone_Piano_En_DAW_Akkoorden_16.diobank",
     "80s_Roland_En_Akai_Poly_Synths_16.diobank",
+    "Polyfone_80s_Roland_En_Akai_Synths_18.diobank",
 )
 
 if __name__ == "__main__":
