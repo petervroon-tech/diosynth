@@ -1,0 +1,17 @@
+{
+  "folders": [
+    {
+      "name": "🎷 Diosynth Studio (GitHub)",
+      "path": "."
+    },
+    {
+      "name": "🎹 ASM Diosynth Manager (User Patches)",
+      "path": "/Users/petervroon/Documents/ASM/Diosynth/Patch/User"
+    },
+    {
+      "name": "📖 ASM Diosynth Handleidingen",
+      "path": "/Users/petervroon/Documents/ASM/Diosynth/Manuals"
+    }
+  ],
+  "settings": {}
+}

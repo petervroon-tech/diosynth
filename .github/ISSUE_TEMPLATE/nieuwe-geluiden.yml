@@ -1,0 +1,31 @@
+name: "🎷 Nieuwe Diosynth Patches / Drones Aanvragen"
+description: "Vraag nieuwe drone-sounds, solo-leads of aanpassingen aan voor de ASM Diosynth"
+title: "[Diosynth] "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: patch_type
+    attributes:
+      label: "Soort patch"
+      options:
+        - "Split-DroLead (Drone ≤ B3 + Solo ≥ C4)"
+        - "Volledige Solo Lead / Blaasinstrument (0..127)"
+        - "Ambient / Pad over heel het bereik"
+        - "Aanpassing aan bestaande patch(es) in Bank F"
+      default: 0
+    validations:
+      required: true
+  - type: input
+    id: aantal
+    attributes:
+      label: "Hoeveel variaties / patches?"
+      placeholder: "Bijv. 6 of 10"
+      value: "6"
+  - type: textarea
+    id: omschrijving
+    attributes:
+      label: "Welke instrumenten, sfeer of aanpassing zoek je?"
+      description: "Beschrijf in gewone woorden welk geluid je zoekt (bijv. doedelzak, duduk, kerkorgel, meer galm, warmere drone, open kwinten)."
+      placeholder: "Bijv.: Ik wil 6 drones gebaseerd op Tibetaanse klankschalen en oosterse tempelklanken met een warme solo erboven."
+    validations:
+      required: true

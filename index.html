@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#090e1a" />
+  <title>ASM Diosynth · Patch Studio &amp; Drones</title>
+  <link rel="stylesheet" href="./style.css?v=1" />
+</head>
+<body data-group="alles">
+  <header class="topbar">
+    <div class="brand">
+      <span class="badge">ASM DIOSYNTH</span>
+      <h1>Patch Studio</h1>
+    </div>
+    <nav class="tabs top-tabs" id="tabs"></nav>
+    <div class="topbar-actions">
+      <button id="btnRequest" class="btn-pill gold-pill" type="button">💬 Nieuw Geluid</button>
+      <button id="btnHelp" class="btn-pill" type="button">💡 Info</button>
+      <button id="btnRefresh" class="version-pill" type="button" title="Tik om nieuwste versie te laden"><span id="versionBadge">v1.0</span> 🔄</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-inner">
+      <span class="hero-kicker">PETER VROON · SPLIT-DROLEAD &amp; PERFORMANCE BANK</span>
+      <h2 class="hero-title">ASM Diosynth Geluiden &amp; Drones</h2>
+      <p class="hero-sub">Centraal overzicht van al je op maat gemaakte Diosynth patches (Drone ≤ B3 · Solo ≥ C4), directe <code>.diobank</code> downloads en 1-klik communicatie met Antigravity &amp; GitHub.</p>
+      <div class="hero-actions">
+        <button id="btnHeroRequest" class="hero-cta" type="button">💬 Nieuw geluid of aanpassing vragen</button>
+        <a href="#banksSection" class="btn-pill">📦 Download .diobank</a>
+        <span class="pill-tag green">✓ Altijd Actueel</span>
+        <span class="pill-tag cyan" id="heroStats"></span>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section id="banksSection" class="banks-section">
+      <div class="sect-head">
+        <h2 class="sect">📦 Klaarstaande .diobank Pakketten</h2>
+        <span class="sect-sub">Direct te openen in ASM Diosynth Manager</span>
+      </div>
+      <div class="banks-rail" id="banksRail"></div>
+    </section>
+
+    <section id="patchesSection">
+      <div class="sect-head">
+        <h2 class="sect">🎹 Patches in Bank F (<span id="usedCount">0</span> / 128 slots)</h2>
+        <span class="sect-sub" id="freeSlotHint"></span>
+      </div>
+      <div class="search-row">
+        <input id="q" class="search" type="search" placeholder="Zoek op #nummer, naam, doedelzak, shakuhachi, B3, waterval…" autocomplete="off" />
+        <select id="sortSel" class="sort-select" aria-label="Sorteren">
+          <option value="nieuw">Nieuwste toevoegingen eerst</option>
+          <option value="slot">Op Bank-slot (#001 – #128)</option>
+          <option value="az">Naam A – Z</option>
+        </select>
+      </div>
+      <p id="count" class="count"></p>
+      <div id="list" class="list"></div>
+    </section>
+  </main>
+
+  <!-- Patch Detail Modal -->
+  <div id="detailModal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-card detail-card" id="detailCard"></div>
+  </div>
+
+  <!-- Communicatie / Nieuw Geluid Aanvragen Modal -->
+  <div id="requestModal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-card detail-card">
+      <div class="modal-head">
+        <div>
+          <span class="pill-tag cyan">COMMUNICATIE-STUDIO</span>
+          <h2 style="margin-top:6px">💬 Nieuw Diosynth Geluid of Aanpassing</h2>
+        </div>
+        <button class="btn-close" id="closeRequest" type="button">✕</button>
+      </div>
+      <p class="modal-intro">Vul kort je wens in en kopieer de opdracht met één tik voor <strong>Antigravity</strong> (in workspace <code>diosynth</code>) of stuur hem direct als verzoek naar <strong>GitHub Issues</strong>.</p>
+      <div class="form-grid">
+        <label class="field">
+          <span>Soort verzoek</span>
+          <select id="reqType" class="form-input">
+            <option value="Split-DroLead (Drone ≤ B3 + Solo ≥ C4)">Split-DroLead (Drone ≤ B3 + Solo ≥ C4)</option>
+            <option value="Aanpassing bestaande patch in Bank F">Aanpassing bestaande patch in Bank F</option>
+            <option value="Solo Lead / Blaasinstrument (volledig bereik)">Solo Lead / Blaasinstrument (volledig bereik)</option>
+            <option value="Ambient / Pad geluid">Ambient / Pad geluid</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Aantal patches</span>
+          <input id="reqCount" class="form-input" type="number" min="1" max="32" value="6" />
+        </label>
+      </div>
+      <label class="field">
+        <span>Welke instrumenten, sfeer of aanpassing wil je?</span>
+        <textarea id="reqDesc" class="form-textarea" rows="4" placeholder="Bijv.: Ik wil ook nog 6 drones gebaseerd op Armeense duduk en oosterse klankschalen, warm en ruimtelijk."></textarea>
+      </label>
+      <div class="fact-box">
+        <h4>Voorbeeld gegenereerde opdracht</h4>
+        <pre id="reqPreview" class="prompt-preview"></pre>
+      </div>
+      <div class="detail-actions">
+        <button id="btnCopyPrompt" class="detail-cta" type="button">📋 Kopieer voor Antigravity</button>
+        <a id="btnGithubIssue" class="detail-cta secondary" href="https://github.com/petervroon-tech/diosynth/issues/new" target="_blank" rel="noopener">🐙 Open op GitHub Issues ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info / Versie Modal -->
+  <div id="infoModal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-card" id="infoCard"></div>
+  </div>
+
+  <script src="./data.js?v=1"></script>
+  <script src="./app.js?v=1"></script>
+</body>
+</html>
