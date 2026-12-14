@@ -5,17 +5,13 @@
 ## 0. Projectidentiteit & Directe Context voor Antigravity
 Wanneer Peter Vroon spreekt over **"Diosynth"**, **"dyosynth"**, **"patches"**, **"drones"**, **"banken"** of **".diobank"**, gaat het **altijd** over zijn **ASM Diosynth** blaassynthesizer (Ashun Sound Machines).
 
-### Lokale Mappen op deze Mac
-- **ASM Diosynth Manager User-map (LIVE patches voor hardware):**
-  `/Users/petervroon/Documents/ASM/Diosynth/Patch/User/`
-- **ASM Factory Referentiebanken (voor geldige PCM-samples, wavetables & filters):**
-  `/Users/petervroon/Documents/ASM/Diosynth/Patch/Packs/` (`Factory A Bank.diobank`, `Factory B Bank.diobank`, `Factory C Bank.diobank`)
-- **ASM Handleidingen (PDF):**
-  `/Users/petervroon/Documents/ASM/Diosynth/Manuals/`
-- **Deze GitHub Repository & Online Patch Catalogus:**
-  `/Users/petervroon/.gemini/antigravity/scratch/diosynth` (snelkoppelingen: `~/diosynth` en `~/dyosynth`)
-  - GitHub Repo: `https://github.com/petervroon-tech/diosynth`
-  - Live Webapp: `https://petervroon-tech.github.io/diosynth/`
+### Strikt Beleid: Lokaal Alleen voor de Diosynth, Verder Alleen via GitHub
+- **Lokaal op de Mac (uitsluitend voor ASM Diosynth Manager / hardware):**
+  Alleen `.diobank`-patchbestanden in `/Users/petervroon/Documents/ASM/Diosynth/Patch/User/` (met Factory-referenties in `/Users/petervroon/Documents/ASM/Diosynth/Patch/Packs/`). Maak **nooit** thuismap-symlinks (`~/diosynth` / `~/dyosynth`) of losse lokale bestanden aan.
+- **Alles daarbuiten 100% Online via GitHub:**
+  - GitHub Repository: `https://github.com/petervroon-tech/diosynth`
+  - Live Webapp & Communicatie-Studio: `https://petervroon-tech.github.io/diosynth/`
+  - GitHub Issues (Aanvragen): `https://github.com/petervroon-tech/diosynth/issues`
 
 ### Huidige Indeling van `Bank F - Floyd.diobank` (Hoofdbank, 128 slots `0..127`)
 - **Slot 0–13 (`#001–#014`):** Pink Floyd & Michael Brecker Leads / Pads / Sax

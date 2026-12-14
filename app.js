@@ -179,11 +179,11 @@
     const cnt = $("reqCount").value || "6";
     const desc = ($("reqDesc").value || "").trim() || "[beschrijf hier je gewenste geluid of instrument]";
     return (
-      `Voor mijn ASM Diosynth (workspace diosynth / Bank F - Floyd.diobank):\n` +
+      `Voor mijn ASM Diosynth (GitHub: petervroon-tech/diosynth · Bank F - Floyd.diobank):\n` +
       `- Type: ${type}\n` +
       `- Aantal: ${cnt} patches (vanaf eerstvolgende vrije slot ${DATA.nextFreeSlot})\n` +
       `- Wens: ${desc}\n` +
-      `Zet de nieuwe .diobank bestanden direct in ~/Documents/ASM/Diosynth/Patch/User/ én update de diosynth GitHub repo.`
+      `Zet lokaal alleen de .diobank bestanden in ~/Documents/ASM/Diosynth/Patch/User/ en publiceer verder alles via GitHub.`
     );
   }
 
@@ -229,11 +229,10 @@
         Versie v${esc(v.version)} · Build #${esc(v.build)} (${esc(v.git_hash)}) · Bijgewerkt: ${esc(dt)}
       </div>
       <div class="fact-box">
-        <h4>Hoe werkt de communicatie in Antigravity &amp; GitHub?</h4>
+        <h4>Werkwijze: Lokaal alleen Diosynth, verder 100% GitHub</h4>
         <ul>
-          <li><strong>In Antigravity:</strong> Open de map <code>~/diosynth</code> (of <code>~/dyosynth</code> of <code>diosynth.code-workspace</code>) als actieve workspace. Door <code>AGENTS.md</code> weet Antigravity direct waar al je ASM Diosynth banken staan.</li>
-          <li><strong>Op GitHub:</strong> Gebruik de knop <em>💬 Nieuw Geluid</em> of open een Issue in <a href="${REPO_URL}/issues" target="_blank" rel="noopener" style="color:var(--cyan)">petervroon-tech/diosynth</a>.</li>
-          <li><strong>Op je Mac:</strong> Alle <code>.diobank</code> bestanden staan gesynchroniseerd klaar in <code>~/Documents/ASM/Diosynth/Patch/User/</code> voor ASM Diosynth Manager.</li>
+          <li><strong>Online via GitHub:</strong> Gebruik de knop <em>💬 Nieuw Geluid</em> op deze site of open een verzoek in <a href="${REPO_URL}/issues" target="_blank" rel="noopener" style="color:var(--cyan)">GitHub Issues (petervroon-tech/diosynth)</a>.</li>
+          <li><strong>Lokaal alleen voor de Diosynth:</strong> Op je Mac staan uitsluitend de <code>.diobank</code> patchbestanden in <code>~/Documents/ASM/Diosynth/Patch/User/</code> voor ASM Diosynth Manager.</li>
         </ul>
       </div>
       <div class="fact-box">
